@@ -1,0 +1,16 @@
+@startuml
+!include ../theme.iuml
+participant "AI detector" as ai
+participant "Go API" as api #5fd0c0
+participant "Cloud Storage" as gcs
+participant "LINE" as line
+ai -> api : pushAlert(pool, level, snapshot)
+api -> api : save Alert
+opt has snapshot
+  api -> gcs : upload
+  gcs --> api : public URL
+  api -> line : push image
+end
+api -> line : push time, pool, level
+api --> ai : alertId
+@enduml

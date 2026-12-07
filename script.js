@@ -1,3 +1,4 @@
+const en = document.documentElement.lang === 'en';
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const card = document.getElementById('bc');
@@ -97,7 +98,7 @@ const setFull = (on) => {
   const now = current();
   deck.classList.toggle('is-full', on);
   full.setAttribute('aria-pressed', on);
-  full.textContent = on ? '離開全螢幕' : '全螢幕';
+  full.textContent = on ? (en ? 'Exit full screen' : '離開全螢幕') : (en ? 'Full screen' : '全螢幕');
   requestAnimationFrame(() => track.scrollTo({ left: now * track.clientWidth, behavior: 'auto' }));
   if (on) track.focus({ preventScroll: true });
 };
@@ -126,9 +127,9 @@ const UML_CODE = {
     ['usecase/alert/impl.go:83', 'func (i *impl) PushAlert(ctx, input) (*ulid.ID, error) {\n  if !config.ValidPositionKey(input.Position) {\n    return nil, errors.New("ErrInvalidPosition")\n  }'],
     ['usecase/alert/impl.go:95', 'id, err := i.alertRepo.CreateAlert(ctx, model.Alert{\n  SerialNumber: serialNumber,\n  Position:     input.Position,\n  Level:        level,\n})'],
     ['usecase/alert/impl.go:106', 'publicImagePath, err := i.storage.PublicUpload(\n  ctx, file.ToFile(*input.Picture))'],
-    ['usecase/alert/impl.go:106', '// Cloud Storage 回傳公開網址，LINE 才讀得到圖片\npublicImagePath'],
+    ['usecase/alert/impl.go:106', en ? '// Cloud Storage returns a public URL so LINE can read the image\npublicImagePath' : '// Cloud Storage 回傳公開網址，LINE 才讀得到圖片\npublicImagePath'],
     ['usecase/alert/impl.go:111', 'i.broadcaster.Image(publicImagePath)'],
-    ['usecase/alert/impl.go:116', 'i.broadcaster.Message(fmt.Sprintf(\n  "安心泳系統於 %v 偵測異常\\n泳池名稱： %v…",\n  時間, 泳池名稱, level))'],
+    ['usecase/alert/impl.go:116', en ? 'i.broadcaster.Message(fmt.Sprintf(\n  "安心泳系統於 %v 偵測異常\\n泳池名稱： %v…",\n  time, poolName, level))' : 'i.broadcaster.Message(fmt.Sprintf(\n  "安心泳系統於 %v 偵測異常\\n泳池名稱： %v…",\n  時間, 泳池名稱, level))'],
     ['usecase/alert/impl.go:125', 'return id, nil'],
   ],
   'web-health.svg': [
@@ -259,7 +260,7 @@ document.querySelectorAll('.uml img').forEach(async (img) => {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'uml__play';
-  const idle = () => { btn.textContent = '▶ 播放'; btn.setAttribute('aria-pressed', 'false'); };
+  const idle = () => { btn.textContent = en ? '▶ Play' : '▶ 播放'; btn.setAttribute('aria-pressed', 'false'); };
   const stop = () => { clearTimeout(timer); playing = false; idle(); hideMsg(); };
   const step = (k) => {
     if (k === order.length) { timer = setTimeout(stop, 1800); return; }
@@ -275,7 +276,7 @@ document.querySelectorAll('.uml img').forEach(async (img) => {
     step(0);
   });
   idle();
-  btn.setAttribute('aria-label', `逐步播放${fig.querySelector('figcaption').textContent}`);
+  btn.setAttribute('aria-label', `${en ? 'Play step by step: ' : '逐步播放'}${fig.querySelector('figcaption').firstChild.textContent}`);
   fig.querySelector('figcaption').append(btn);
   img.replaceWith(svg);
   fig.append(tip);

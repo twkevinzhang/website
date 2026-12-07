@@ -1,0 +1,17 @@
+@startuml
+!include ../theme.iuml
+participant "cron" as cron #5fd0c0
+participant "RTSP camera ×N" as cam
+database "MongoDB" as db
+loop every 10 s
+  par one goroutine per camera
+    cron -> cam : DESCRIBE
+    alt connected
+      cron -> db : log CONNECTED
+      cron -> db : close repair ticket
+    else disconnected
+      cron -> db : log DISCONNECTED + reason
+    end
+  end
+end
+@enduml

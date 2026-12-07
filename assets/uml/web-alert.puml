@@ -1,0 +1,16 @@
+@startuml
+!include theme.iuml
+participant "AI 偵測" as ai
+participant "Go API" as api #5fd0c0
+participant "Cloud Storage" as gcs
+participant "LINE" as line
+ai -> api : pushAlert(泳池・等級・現場圖)
+api -> api : 寫入 Alert
+opt 附現場圖
+  api -> gcs : 上傳
+  gcs --> api : 公開 URL
+  api -> line : 推播圖片
+end
+api -> line : 推播 時間・泳池・等級
+api --> ai : alertId
+@enduml

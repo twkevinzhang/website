@@ -1,0 +1,16 @@
+@startuml
+!include ../theme.iuml
+participant "Applicant" as user
+participant "Go API" as api #5fd0c0
+participant "casbin" as rbac
+participant "Admin" as admin
+user -> api : search videos
+api -> rbac : which are readable?
+opt no read access
+  api --> user : locked, no video URL
+  user -> api : request access
+end
+admin -> api : approve
+api -> rbac : grant to applicant
+api --> admin : done
+@enduml

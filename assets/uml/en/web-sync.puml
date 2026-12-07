@@ -1,0 +1,13 @@
+@startuml
+!include ../theme.iuml
+participant "Fargate cron" as job #5fd0c0
+participant "SAP Proxy" as sap
+database "DynamoDB" as db
+job -> db : scan order items
+db --> job : orderId, gmcSku
+loop every 800 items
+  job -> sap : getSaleOrder
+  sap --> job : unmade, stock, shipped
+end
+job -> db : update 3 quantities
+@enduml

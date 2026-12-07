@@ -1,0 +1,17 @@
+@startuml
+!include theme.iuml
+participant "cron" as cron #5fd0c0
+participant "RTSP 攝影機 ×N" as cam
+database "MongoDB" as db
+loop 每 10 秒
+  par 每支攝影機一個 goroutine
+    cron -> cam : DESCRIBE
+    alt 連上
+      cron -> db : 記錄 CONNECTED
+      cron -> db : 結掉該設備維修單
+    else 斷線
+      cron -> db : 記錄 DISCONNECTED＋原因
+    end
+  end
+end
+@enduml

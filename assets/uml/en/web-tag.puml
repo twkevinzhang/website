@@ -1,0 +1,16 @@
+@startuml
+!include ../theme.iuml
+participant "Annotator" as user
+participant "Editor" as web
+participant "Go API" as api #5fd0c0
+database "MySQL" as db
+loop while watching
+  user -> web : click row ▶
+  web -> web : seek to timestamp
+end
+user -> web : save
+web -> api : putVideo(pins)
+api -> api : check edit permission
+api -> db : delete old pins
+api -> db : insert new pins
+@enduml
