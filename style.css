@@ -21,7 +21,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .bc__front { background: #f4f6f3; color: #17201b; }
 .bc__back { transform: rotateY(180deg); background: #1f7a4d; color: #fff; }
 .bc__logo { position: absolute; left: 7.2cqw; top: 9.6cqw; width: 26cqw; height: auto; }
-.bc__photo { position: absolute; right: 7.2cqw; top: 6.6cqw; width: 21cqw; height: 24cqw; object-fit: cover; border-radius: 1.2cqw; }
+.bc__photo { position: absolute; right: 7.2cqw; top: 6.6cqw; width: 21cqw; height: 24cqw; object-fit: cover; border-radius: 1.2cqw; transform: scaleX(-1); }
 .bc h1 { font-size: 6.8cqw; }
 .bc h1 span { font-size: 3.2cqw; margin-left: 1.4cqw; color: #4a544e; }
 .bc__name { position: absolute; left: 7.2cqw; top: 8.5cqw; font-size: 6.2cqw; font-weight: 700; line-height: 1.3; }
