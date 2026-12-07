@@ -120,7 +120,7 @@ addEventListener('keydown', (e) => {
   go(current() + step);
 });
 
-// code behind each message, in diagram order (safe-swim-backend)
+// code behind each message, in diagram order (safe-swim-backend, ntsu-moe, ntsu-eg-platform)
 const UML_CODE = {
   'web-alert.svg': [
     ['usecase/alert/impl.go:83', 'func (i *impl) PushAlert(ctx, input) (*ulid.ID, error) {\n  if !config.ValidPositionKey(input.Position) {\n    return nil, errors.New("ErrInvalidPosition")\n  }'],
@@ -136,6 +136,24 @@ const UML_CODE = {
     ['usecase/connection_event/impl.go:86', 'for res := range resChan {\n  if res.Error == nil {\n    i.writeSucceedToDB(ctx, res)'],
     ['usecase/connection_event/impl.go:87', '    i.closeDBRepairReports(ctx, res)\n// → repairReportUseCase.CloseRepairReports(ctx, []url.URL{res.Address})'],
     ['usecase/connection_event/impl.go:89', '  } else {\n    i.writeFailedToDB(ctx, res) // Status: Disconnected, Message: err'],
+  ],
+  'web-tag.svg': [
+    ['pins-table.vue:268', "emits('playVideo', fromElementUiDate(row.at))"],
+    ['youtube-player.vue:8', '`https://youtube.com/embed/${clipId}?start=${startSec}`'],
+    ['[videoId].edit.vue:138', 'async function saveClick() {'],
+    ['src/api/video/index.ts:129', 'mutation putVideo($groupId: Uint!, $id: Uint!, $input: VideoInput!)'],
+    ['usecase/video/impl.go:147', 'i.rbacService.CanDo(by, groupId,\n  rbac.ResourceVideo, videoId, rbac.ActionUpdate)'],
+    ['repository/video/mysql/mysql.go:260', 'm.db.Where("video_id = ?", videoId).Delete(model.Pin{})'],
+    ['repository/video/mysql/mysql.go:264', 'm.db.Create(&newPins)'],
+  ],
+  'web-apply.svg': [
+    ['use_case/video/impl.go:52', 'func (i *impl) ListVideos(ctx, by, param)'],
+    ['use_case/video/impl.go:89', 'i.rbacService.ListActionsForUserByResourceIds(\n  by, groupId, rbac.ResourceVideo, videoIds...)'],
+    ['use_case/video/impl.go:104', 'if readable != usecase.Approved {\n  v.Source = ""\n}'],
+    ['use_case/application/impl.go:34', 'func (i impl) CreateApplication(ctx, by, groupId, videoId, action, from)'],
+    ['use_case/application/impl.go:45', 'func (i impl) ApproveApplication(ctx, by, formId)'],
+    ['use_case/application/impl.go:70', 'i.rbacService.GrantPermissionsToUser(\n  app.RequestByUid, …, app.RequestAction)'],
+    ['use_case/application/impl.go:83', 'return nil'],
   ],
 };
 

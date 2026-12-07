@@ -1,0 +1,16 @@
+@startuml
+!include theme.iuml
+participant "申請人" as user
+participant "Go API" as api #5fd0c0
+participant "casbin" as rbac
+participant "管理員" as admin
+user -> api : 搜尋影片
+api -> rbac : 可讀哪幾支？
+opt 沒有讀取權
+  api --> user : locked，不給影片網址
+  user -> api : 申請觀看
+end
+admin -> api : 核准
+api -> rbac : 授權給申請人
+api --> admin : 完成
+@enduml

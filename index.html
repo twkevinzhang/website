@@ -130,15 +130,30 @@
       <article class="proj">
         <p class="when">Fortune AI · Golang</p>
         <h3>影音編輯與標註系統</h3>
-        <div class="flow" role="img" aria-label="資料供應商送資料到 API，存入 MySQL，供網頁與第三方使用"><div><span class="node">資料供應商</span></div><span class="wire" aria-hidden="true"></span><div><span class="node node--core">Go API</span><span class="node node--db">MySQL</span></div><span class="wire" aria-hidden="true"></span><div><span class="node">Vue 3 網頁</span><span class="node">OAuth 2.0 第三方</span></div></div>
-        <p>設計、開發並部署。MySQL 儲存超過 10 萬筆影片時間軸與中繼資料，支撐 100 QPS。</p>
+        <div class="live" role="img" aria-label="系統運作示意。左：影片播放器旁列出三個時間點，依序點選 00:12:08、00:31:40、00:47:15，影片就跳到那一秒。右：搜尋到的影片上鎖，申請人按下申請，影片申請中，管理員按下 Approve 後影片解鎖可播放。">
+          <div class="tag">
+            <div class="tag__screen"><span class="tag__bar"><i style="--x:18%"></i><i style="--x:47%"></i><i style="--x:70%"></i><b></b></span></div>
+            <p class="tag__row tag__row--1"><b>▶</b><time>00:12:08</time><span>100 公尺</span><span>選手 A</span></p><p class="tag__row tag__row--2"><b>▶</b><time>00:31:40</time><span>200 公尺</span><span>選手 B</span></p><p class="tag__row tag__row--3"><b>▶</b><time>00:47:15</time><span>4×100 接力</span><span>選手 C</span></p>
+          </div>
+          <div class="gate">
+            <div class="gate__video"><span class="gate__lock">🔒</span><span class="gate__play">▶</span></div>
+            <p class="gate__state"><span class="gate__s1">請先向管理員申請<b>申請</b></span><span class="gate__s2">影片申請中...</span><span class="gate__s3">可觀看 ✓</span></p>
+            <p class="gate__admin">管理員 · 觀看申請<b>Approve</b></p>
+          </div>
+        </div>
+        <p>記錄員邊看影片邊標時間點，點任一列就跳到那一秒；沒權限的人只看得到上鎖的影片，管理員核准後才拿得到影片網址。</p>
         <details><summary>實作細節</summary><ul>
-          <li>串接多個資料供應商，透過 OAuth 2.0 再授權給第三方開發者</li>
-          <li>設計高效率搜尋 API</li>
-          <li>以 Cloud Build、Cloud Run 建置 Serverless 基礎設施</li>
-          <li>以 docker-compose、gomonkey 做功能測試，於 GitLab 跑 CI/CD</li>
+          <li>Go 後端分層架構，提供 REST 與 GraphQL 兩套 API，以 casbin 控管權限</li>
+          <li>匯入三個資料來源的影片與標籤，寫入 MySQL，以 Elasticsearch 做關鍵字搜尋</li>
+          <li>貼上 YouTube 網址先查重複，再帶入標題與縮圖</li>
+          <li>系統以 OAuth 2.0（PKCE）供第三方開發者授權</li>
+          <li>以 Cloud Build、Cloud Run 部署；docker-compose、gomonkey 做功能測試，GitLab CI</li>
           <li>以 Vue 3 實作前端頁面</li>
-        </ul></details>
+        </ul>
+        <div class="uml" style="grid-template-columns: 388fr 403fr">
+          <figure><figcaption>時間點標註</figcaption><img src="assets/uml/web-tag.svg" width="388" height="378" loading="lazy" alt="循序圖：記錄員邊看邊點某列，編輯頁讓影片跳到該秒；儲存時編輯頁呼叫 Go API 的 putVideo，API 檢查編輯權限後刪除 MySQL 舊時間點並寫入新時間點。"></figure>
+          <figure><figcaption>申請觀看</figcaption><img src="assets/uml/web-apply.svg" width="403" height="321" loading="lazy" alt="循序圖：申請人搜尋影片，Go API 向 casbin 查可讀哪幾支；沒有讀取權時回傳 locked 且不給影片網址，申請人送出申請；管理員核准後 API 透過 casbin 授權給申請人。"></figure>
+        </div></details>
       </article>
 
       <article class="proj">
@@ -219,8 +234,8 @@
         <div class="cols cols--2"><div class="box"><h4>兩個亮點</h4><ul><li>即時警報：現場圖上雲端，LINE 推播時間、泳池、等級</li><li>健康檢查：cron 每 10 秒併發檢查 RTSP 攝影機</li><li>斷線記錄原因，恢復後自動結維修單</li></ul></div><div class="box"><h4>我做的事</h4><ul><li>圖表 API：每小時、每 2 小時、每週</li><li>導入 GraphQL，減少前端加班</li><li>Docker＋GitLab CI/CD 部署到地端</li><li>Vue 3 前端頁面</li></ul></div></div>
       </li>
       <li class="slide" aria-label="影音標註系統">
-        <header><p class="slide__when">Fortune AI · Golang</p><h3>影音編輯與標註系統</h3><p class="slide__lead">從設計、開發到部署</p></header>
-        <div class="cols cols--2"><div class="box"><h4>規模與整合</h4><ul><li>MySQL 存超過 10 萬筆時間軸與中繼資料</li><li>100 QPS</li><li>串接多個資料供應商</li><li>OAuth 2.0 再授權給第三方開發者</li></ul></div><div class="box"><h4>我做的事</h4><ul><li>提供前端 API、設計高效率搜尋</li><li>Cloud Build＋Cloud Run Serverless</li><li>docker-compose＋gomonkey 功能測試</li><li>Vue 3 前端頁面</li></ul></div></div>
+        <header><p class="slide__when">Fortune AI · Golang</p><h3>影音編輯與標註系統</h3><p class="slide__lead">影片標好時間點，核准的人才看得到</p></header>
+        <div class="cols cols--2"><div class="box"><h4>兩個亮點</h4><ul><li>時間點標註：邊看邊標，點一列跳到那一秒</li><li>申請觀看：未核准不回傳影片網址</li><li>管理員核准後以 casbin 授權</li></ul></div><div class="box"><h4>我做的事</h4><ul><li>REST 與 GraphQL API</li><li>三個資料來源匯入、Elasticsearch 搜尋</li><li>Cloud Build＋Cloud Run 部署</li><li>docker-compose＋gomonkey 功能測試</li><li>Vue 3 前端頁面</li></ul></div></div>
       </li>
       <li class="slide" aria-label="SoftChef">
         <header><p class="slide__when">2022.02 – 2022.10 · Backend Developer</p><h3>SoftChef</h3><p class="slide__lead">Node.js＋AWS，與 PM、前端、Mobile 合作接手專案</p></header>

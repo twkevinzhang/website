@@ -1,0 +1,16 @@
+@startuml
+!include theme.iuml
+participant "記錄員" as user
+participant "編輯頁" as web
+participant "Go API" as api #5fd0c0
+database "MySQL" as db
+loop 邊看邊標
+  user -> web : 點某列 ▶
+  web -> web : 影片跳到該秒
+end
+user -> web : 儲存
+web -> api : putVideo(時間點)
+api -> api : 檢查編輯權限
+api -> db : 刪除舊時間點
+api -> db : 寫入新時間點
+@enduml

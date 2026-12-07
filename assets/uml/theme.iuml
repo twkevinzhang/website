@@ -1,0 +1,18 @@
+skinparam shadowing false
+skinparam defaultFontName "PingFang TC"
+skinparam defaultFontSize 13
+skinparam backgroundColor transparent
+skinparam ArrowColor #14201f
+skinparam SequenceLifeLineBorderColor #8a9794
+skinparam ParticipantBorderColor #14201f
+skinparam ParticipantBackgroundColor #fdfdfb
+skinparam ParticipantFontColor #14201f
+skinparam ActorBorderColor #14201f
+skinparam ActorBackgroundColor #fdfdfb
+skinparam DatabaseBorderColor #14201f
+skinparam DatabaseBackgroundColor #fdfdfb
+skinparam SequenceGroupBorderColor #0d6b61
+skinparam SequenceGroupHeaderFontColor #0d6b61
+skinparam SequenceGroupBackgroundColor #e7ebe9
+skinparam SequenceDividerBorderColor #d3dad7
+hide footbox
