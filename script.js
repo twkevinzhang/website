@@ -119,3 +119,131 @@ addEventListener('keydown', (e) => {
   e.preventDefault();
   go(current() + step);
 });
+
+// code behind each message, in diagram order (safe-swim-backend)
+const UML_CODE = {
+  'web-alert.svg': [
+    ['usecase/alert/impl.go:83', 'func (i *impl) PushAlert(ctx, input) (*ulid.ID, error) {\n  if !config.ValidPositionKey(input.Position) {\n    return nil, errors.New("ErrInvalidPosition")\n  }'],
+    ['usecase/alert/impl.go:95', 'id, err := i.alertRepo.CreateAlert(ctx, model.Alert{\n  SerialNumber: serialNumber,\n  Position:     input.Position,\n  Level:        level,\n})'],
+    ['usecase/alert/impl.go:106', 'publicImagePath, err := i.storage.PublicUpload(\n  ctx, file.ToFile(*input.Picture))'],
+    ['usecase/alert/impl.go:106', '// Cloud Storage 回傳公開網址，LINE 才讀得到圖片\npublicImagePath'],
+    ['usecase/alert/impl.go:111', 'i.broadcaster.Image(publicImagePath)'],
+    ['usecase/alert/impl.go:116', 'i.broadcaster.Message(fmt.Sprintf(\n  "安心泳系統於 %v 偵測異常\\n泳池名稱： %v…",\n  時間, 泳池名稱, level))'],
+    ['usecase/alert/impl.go:125', 'return id, nil'],
+  ],
+  'web-health.svg': [
+    ['usecase/connection_event/impl.go:96', 'for _, address := range config.Addresses() {\n  wg.Add(1)\n  go func(address url.URL) {\n    desc, res, err := client.Describe(address.ToGortsplibURL())'],
+    ['usecase/connection_event/impl.go:86', 'for res := range resChan {\n  if res.Error == nil {\n    i.writeSucceedToDB(ctx, res)'],
+    ['usecase/connection_event/impl.go:87', '    i.closeDBRepairReports(ctx, res)\n// → repairReportUseCase.CloseRepairReports(ctx, []url.URL{res.Address})'],
+    ['usecase/connection_event/impl.go:89', '  } else {\n    i.writeFailedToDB(ctx, res) // Status: Disconnected, Message: err'],
+  ],
+};
+
+// sequence diagrams: point at (or tap) a participant to light up the messages it takes part in
+document.querySelectorAll('.uml img').forEach(async (img) => {
+  let svg;
+  try {
+    const res = await fetch(img.src);
+    if (!res.ok) return;
+    svg = new DOMParser().parseFromString(await res.text(), 'image/svg+xml').documentElement;
+  } catch { return; }
+  if (svg.nodeName !== 'svg') return;
+  svg.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+  ['style', 'preserveAspectRatio'].forEach((a) => svg.removeAttribute(a));
+  svg.setAttribute('role', 'group');
+  svg.setAttribute('aria-label', img.alt);
+  const fig = img.closest('figure');
+  const heads = [...svg.querySelectorAll('.participant-head')];
+  const messages = [...svg.querySelectorAll('.message')];
+  const ends = (m) => [m.getAttribute('data-entity-1'), m.getAttribute('data-entity-2')];
+  let pinned = null;
+  const light = (uid) => {
+    const on = new Set(uid ? [uid] : []);
+    messages.forEach((m) => {
+      const hit = !!uid && ends(m).includes(uid);
+      m.classList.toggle('is-on', hit);
+      if (hit) ends(m).forEach((e) => on.add(e));
+    });
+    svg.querySelectorAll('[data-entity-uid]').forEach((n) => n.classList.toggle('is-on', on.has(n.dataset.entityUid)));
+    fig.classList.toggle('is-focus', !!uid);
+  };
+  heads.forEach((h) => {
+    const uid = h.dataset.entityUid;
+    h.setAttribute('tabindex', '0');
+    h.setAttribute('role', 'button');
+    h.setAttribute('aria-pressed', 'false');
+    h.setAttribute('aria-label', h.textContent.trim());
+    h.addEventListener('pointerenter', () => light(uid));
+    h.addEventListener('focus', () => light(uid));
+    h.addEventListener('blur', () => light(pinned));
+    const toggle = () => {
+      pinned = pinned === uid ? null : uid;
+      heads.forEach((x) => x.setAttribute('aria-pressed', x === h && pinned === uid));
+      light(pinned ?? uid);
+    };
+    h.addEventListener('click', toggle);
+    h.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  });
+  const code = UML_CODE[img.src.split('/').pop()] || [];
+  const tip = document.createElement('div');
+  tip.className = 'uml__tip';
+  tip.id = `tip-${img.src.split('/').pop().replace('.svg', '')}`;
+  tip.setAttribute('role', 'tooltip');
+  tip.hidden = true;
+  let cur = null, playing = false, timer = null;
+  const showMsg = (m, i) => {
+    cur = m;
+    const [where, src] = code[i];
+    tip.replaceChildren(Object.assign(document.createElement('p'), { textContent: where }), Object.assign(document.createElement('pre'), { textContent: src }));
+    tip.hidden = false;
+    const box = fig.getBoundingClientRect(), r = m.getBoundingClientRect();
+    const left = r.left - box.left + fig.scrollLeft;
+    const minL = fig.scrollLeft + 8, maxL = fig.scrollLeft + fig.clientWidth - tip.offsetWidth - 8;
+    tip.style.left = `${Math.max(minL, Math.min(left, maxL))}px`;
+    const below = r.bottom - box.top + 6;
+    tip.style.top = `${below + tip.offsetHeight > fig.clientHeight ? r.top - box.top - tip.offsetHeight - 6 : below}px`;
+    messages.forEach((x) => x.classList.toggle('is-on', x === m));
+    svg.querySelectorAll('[data-entity-uid]').forEach((n) => n.classList.toggle('is-on', ends(m).includes(n.dataset.entityUid)));
+    fig.classList.add('is-focus');
+  };
+  const hideMsg = () => { if (playing) return; cur = null; tip.hidden = true; light(pinned); };
+  const order = [...messages].sort((a, b) => a.dataset.sourceLine - b.dataset.sourceLine).filter((_, i) => code[i]);
+  order.forEach((m, i) => {
+    m.setAttribute('tabindex', '0');
+    m.setAttribute('aria-describedby', tip.id);
+    m.addEventListener('pointerenter', (e) => !playing && e.pointerType !== 'touch' && showMsg(m, i));
+    m.addEventListener('focus', () => !playing && showMsg(m, i));
+    m.addEventListener('blur', hideMsg);
+    m.addEventListener('click', (e) => {
+      if (playing) stop();
+      if (e.pointerType === 'mouse' || cur !== m) showMsg(m, i); else hideMsg();
+    });
+  });
+  svg.addEventListener('pointerleave', hideMsg);
+  // replay the request one message at a time, with its code
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'uml__play';
+  const idle = () => { btn.textContent = '▶ 播放'; btn.setAttribute('aria-pressed', 'false'); };
+  const stop = () => { clearTimeout(timer); playing = false; idle(); hideMsg(); };
+  const step = (k) => {
+    if (k === order.length) { timer = setTimeout(stop, 1800); return; }
+    btn.textContent = `■ ${k + 1}/${order.length}`;
+    order[k].scrollIntoView?.({ block: 'nearest', inline: 'center' });
+    showMsg(order[k], k);
+    timer = setTimeout(() => step(k + 1), 1800);
+  };
+  btn.addEventListener('click', () => {
+    if (playing) return stop();
+    playing = true;
+    btn.setAttribute('aria-pressed', 'true');
+    step(0);
+  });
+  idle();
+  btn.setAttribute('aria-label', `逐步播放${fig.querySelector('figcaption').textContent}`);
+  fig.querySelector('figcaption').append(btn);
+  img.replaceWith(svg);
+  fig.append(tip);
+});

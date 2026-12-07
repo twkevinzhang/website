@@ -104,14 +104,27 @@
       <article class="proj">
         <p class="when">Fortune AI · Golang</p>
         <h3>室內泳池溺水警報系統</h3>
-        <div class="flow" role="img" aria-label="偵測系統送事件到 API，存入 MongoDB，通知警示燈、LINE Bot 與圖表"><div><span class="node">偵測系統</span></div><span class="wire" aria-hidden="true"></span><div><span class="node node--core">Go API</span><span class="node node--db">MongoDB</span></div><span class="wire" aria-hidden="true"></span><div><span class="node">警示燈</span><span class="node">LINE Bot</span><span class="node">圖表</span></div></div>
-        <p>API server 與 MongoDB（50 TPS／100 QPS）接收偵測系統事件，運算、儲存並提供 API；與 AI 工程師合作串接警示燈與 LINE Bot。</p>
+        <div class="live" role="img" aria-label="系統運作示意。左：泳池裡一處出現異常，手機隨即收到 LINE 推播：安心泳系統於 14:32 偵測異常，泳池名稱大泳池，警示狀態 CRITICAL，請即時處理。右：六支攝影機每 10 秒被掃描一次；第 5 支斷線時開出維修單，下一輪恢復連線後維修單自動結案。">
+          <div class="live__alert">
+            <div class="pool"><i class="sw" style="--x:12%;--y:30%"></i><i class="sw" style="--x:30%;--y:70%;--d:-2s"></i><i class="sw" style="--x:82%;--y:25%;--d:-4s"></i><i class="sw sw--still" style="--x:62%;--y:48%"></i><span class="pool__hot"></span></div>
+            <div class="chat"><p class="chat__from">安心泳系統<span>LINE</span></p><p>安心泳系統於 14:32 偵測異常<br>泳池名稱：大泳池<br>警示狀態：<b>CRITICAL</b><br>請即時處理。</p></div>
+          </div>
+          <div class="live__watch">
+            <div class="cams"><span class="cam">Cam 1</span><span class="cam">Cam 2</span><span class="cam">Cam 3</span><span class="cam">Cam 4</span><span class="cam cam--flaky">Cam 5<i>✕ 逾時</i></span><span class="cam">Cam 6</span><span class="cams__scan"></span></div>
+            <p class="ticket"><span class="ticket__open">維修單 · Cam 5 連線逾時</span><span class="ticket__done">維修單 · Cam 5 已恢復，自動結案 ✓</span></p>
+          </div>
+        </div>
+        <p>AI 偵測到異常，後端立即把現場圖、泳池與警示等級推播到 LINE；cron 每 10 秒併發檢查所有 RTSP 攝影機，斷線記錄原因，恢復後自動結掉維修單。</p>
         <details><summary>實作細節</summary><ul>
           <li>設計圖表 API，依每小時、每 2 小時、每週等時間序列回傳資料</li>
           <li>導入 GraphQL，減少前端成員加班</li>
           <li>產品容器化，以 GitLab CI/CD 部署映像檔至地端伺服器</li>
           <li>以 Vue 3 實作前端頁面</li>
-        </ul></details>
+        </ul>
+        <div class="uml">
+          <figure><figcaption>即時警報</figcaption><img src="assets/uml/web-alert.svg" width="456" height="334" loading="lazy" alt="循序圖：AI 偵測呼叫 Go API 的 pushAlert；API 寫入 Alert；有現場圖時上傳 Cloud Storage 取得公開 URL 並推播圖片到 LINE；再推播時間、泳池、等級；回傳 alertId。"></figure>
+          <figure><figcaption>攝影機健康檢查</figcaption><img src="assets/uml/web-health.svg" width="334" height="351" loading="lazy" alt="循序圖：cron 每 10 秒為每支 RTSP 攝影機開一個 goroutine 送 DESCRIBE；連上就在 MongoDB 記錄 CONNECTED 並結掉該設備維修單，斷線就記錄 DISCONNECTED 與原因。"></figure>
+        </div></details>
       </article>
 
       <article class="proj">
@@ -202,8 +215,8 @@
         <div class="cols cols--3"><div class="box"><h4>雲端與成本</h4><ul><li>維運 GitLab 與 GCP</li><li>檢視各帳單帳戶，降低每月成本</li><li>推動 Serverless，資料庫遷到 Firestore</li></ul></div><div class="box"><h4>工程流程</h4><ul><li>所有專案建立 CI/CD（地端與雲端）</li><li>建立 Code Review 與 MR 流程</li><li>覆蓋率：全公司 70%，2023 新案 99%</li></ul></div><div class="box"><h4>團隊協作</h4><ul><li>工作日誌與週會制度</li><li>對齊 CEO 與各部門目標</li><li>OEM 聯絡窗口，寫文件與 PlantUML、Mermaid</li></ul></div></div>
       </li>
       <li class="slide" aria-label="溺水警報系統">
-        <header><p class="slide__when">Fortune AI · Golang</p><h3>室內泳池溺水警報系統</h3><p class="slide__lead">偵測系統送事件，後端運算、儲存、通知</p></header>
-        <div class="cols cols--2"><div class="box"><h4>架構</h4><ul><li>API server＋MongoDB</li><li>50 TPS／100 QPS</li><li>與 AI 工程師串接警示燈、LINE Bot</li></ul></div><div class="box"><h4>我做的事</h4><ul><li>圖表 API：每小時、每 2 小時、每週</li><li>導入 GraphQL，減少前端加班</li><li>Docker＋GitLab CI/CD 部署到地端</li><li>Vue 3 前端頁面</li></ul></div></div>
+        <header><p class="slide__when">Fortune AI · Golang</p><h3>室內泳池溺水警報系統</h3><p class="slide__lead">AI 只負責看見，後端負責通知到人、確認系統活著</p></header>
+        <div class="cols cols--2"><div class="box"><h4>兩個亮點</h4><ul><li>即時警報：現場圖上雲端，LINE 推播時間、泳池、等級</li><li>健康檢查：cron 每 10 秒併發檢查 RTSP 攝影機</li><li>斷線記錄原因，恢復後自動結維修單</li></ul></div><div class="box"><h4>我做的事</h4><ul><li>圖表 API：每小時、每 2 小時、每週</li><li>導入 GraphQL，減少前端加班</li><li>Docker＋GitLab CI/CD 部署到地端</li><li>Vue 3 前端頁面</li></ul></div></div>
       </li>
       <li class="slide" aria-label="影音標註系統">
         <header><p class="slide__when">Fortune AI · Golang</p><h3>影音編輯與標註系統</h3><p class="slide__lead">從設計、開發到部署</p></header>
