@@ -1,0 +1,13 @@
+@startuml
+!include theme.iuml
+participant "Fargate cron" as job #5fd0c0
+participant "SAP Proxy" as sap
+database "DynamoDB" as db
+job -> db : 掃描訂單明細
+db --> job : orderId、gmcSku
+loop 每 800 筆
+  job -> sap : getSaleOrder
+  sap --> job : 未生產、庫存、出貨
+end
+job -> db : 更新三個數量
+@enduml

@@ -159,14 +159,34 @@
       <article class="proj">
         <p class="when">SoftChef · Node.js</p>
         <h3>全球庫存與訂單物料系統</h3>
-        <div class="flow" role="img" aria-label="員工與夥伴下單到 Lambda 與 Fargate，串接 SCM"><div><span class="node">員工</span><span class="node">合作夥伴</span></div><span class="wire" aria-hidden="true"></span><div><span class="node node--core">Lambda</span><span class="node node--db">Fargate</span></div><span class="wire" aria-hidden="true"></span><div><span class="node">第三方 SCM</span></div></div>
-        <p>接手開發並部署。供員工與合作夥伴接單、管理訂單、追蹤物料，並串接第三方 SCM 系統。</p>
+        <div class="live" role="img" aria-label="系統運作示意。左：每天 00:00 向 SAP 分批查詢訂單明細，訂單 BG220601 的未生產數量由 40 變 10，庫存由 0 變 30。右：上傳 ShippingDate.xlsx 先逐列檢查，第三列查無資料，修正後全部通過，按下匯入，訂單寫入預計交期。">
+          <div class="sap">
+            <p class="sap__pipe"><span>SAP</span><i></i><span>訂單明細</span></p>
+            <p class="sap__when">每天 00:00 · 每批 800 筆</p>
+            <div class="sap__card"><p>BG220601 · GMC1001</p><dl>
+              <div><dt>未生產</dt><dd><s>40</s><b>10</b></dd></div>
+              <div><dt>庫存</dt><dd><s>0</s><b>30</b></dd></div>
+              <div><dt>出貨</dt><dd>0</dd></div>
+            </dl></div>
+          </div>
+          <div class="xls">
+            <p class="xls__file">ShippingDate.xlsx</p>
+            <p class="xls__row xls__head"><span>Order Number</span><span>GMC_SKU</span><span>Shipping Date</span></p><p class="xls__row xls__row--1"><span>BG220601</span><span>GMC1001</span><span>2022/08/15</span><b>✓</b></p><p class="xls__row xls__row--2"><span>BG220601</span><span>GMC1002</span><span>2022/08/22</span><b>✓</b></p><p class="xls__row xls__row--3"><span>BG220602</span><span>GMC2001</span><span>2022/09/05</span><b class="xls__mark"><i>✕</i><em>✓</em></b></p>
+            <p class="xls__go"><span class="xls__btn">匯入</span><span class="xls__done">預計交期已更新 ✓</span></p>
+          </div>
+        </div>
+        <p>系統每天向 SAP 取回每筆訂單的未生產、庫存與出貨數量；管理員用 Excel 批次更新交期，寫入前先逐列看到哪幾筆對不上。</p>
         <details><summary>實作細節</summary><ul>
+          <li>接手開發並部署，供員工與合作夥伴接單、管理訂單、追蹤物料</li>
           <li>依客戶現場狀況提出方案，協助 PM 溝通，必要時協助調整 VPC／Subnet</li>
           <li>以 AWS CDK 與 CloudFormation 管理基礎設施程式碼</li>
           <li>改寫超過 65 個 Lambda 與 Fargate，升級至 CDK v2</li>
           <li>完成 83% 單元測試，整理所有 Lambda 程式碼</li>
-        </ul></details>
+        </ul>
+        <div class="uml" style="grid-template-columns: 339fr 431fr">
+          <figure><figcaption>SAP 同步</figcaption><img src="assets/uml/web-sync.svg" width="339" height="288" loading="lazy" alt="循序圖：Fargate cron 掃描 DynamoDB 的訂單明細，每 800 筆向 SAP Proxy 呼叫 getSaleOrder，取回未生產、庫存、出貨數量後更新 DynamoDB。"></figure>
+          <figure><figcaption>交期匯入</figcaption><img src="assets/uml/web-ship.svg" width="431" height="340" loading="lazy" alt="循序圖：管理員送出 xlsx 給檢查 Lambda；表頭錯或有空白回 400 與列號；格式正確則逐列查訂單明細並回傳每列是否成功，管理員確認後匯入 Lambda 寫入預計交期。"></figure>
+        </div></details>
       </article>
     </div>
   </section>
@@ -243,7 +263,7 @@
       </li>
       <li class="slide" aria-label="訂單物料系統">
         <header><p class="slide__when">SoftChef · Node.js</p><h3>全球庫存與訂單物料系統</h3><p class="slide__lead">員工與夥伴接單、管理訂單、追蹤物料</p></header>
-        <div class="cols cols--2"><div class="box"><h4>範圍</h4><ul><li>接手開發並部署</li><li>串接第三方 SCM 系統</li><li>依客戶現場提方案、協助 PM 溝通</li><li>必要時調整客戶 VPC／Subnet</li></ul></div><div class="box"><h4>技術成果</h4><ul><li>AWS CDK＋CloudFormation</li><li>改寫 65 個以上 Lambda 與 Fargate，升級 CDK v2</li><li>單元測試 83%</li><li>整理所有 Lambda 程式碼</li></ul></div></div>
+        <div class="cols cols--2"><div class="box"><h4>範圍</h4><ul><li>接手開發並部署</li><li>每天與 SAP 同步訂單數量</li><li>Excel 交期先逐列檢查再匯入</li><li>依客戶現場提方案、協助 PM 溝通</li><li>必要時調整客戶 VPC／Subnet</li></ul></div><div class="box"><h4>技術成果</h4><ul><li>AWS CDK＋CloudFormation</li><li>改寫 65 個以上 Lambda 與 Fargate，升級 CDK v2</li><li>單元測試 83%</li><li>整理所有 Lambda 程式碼</li></ul></div></div>
       </li>
       <li class="slide" aria-label="校務系統改版">
         <header><p class="slide__when">學生時期 · Node.js</p><h3>校務系統改版</h3><p class="slide__lead">學校網站太難用，自己寫一個，輸入 Cookies 就能用</p></header>

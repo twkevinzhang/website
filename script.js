@@ -155,6 +155,21 @@ const UML_CODE = {
     ['use_case/application/impl.go:70', 'i.rbacService.GrantPermissionsToUser(\n  app.RequestByUid, …, app.RequestAction)'],
     ['use_case/application/impl.go:83', 'return nil'],
   ],
+  'web-sync.svg': [
+    ['sync/src/sync/sync-orders.ts:34', 'const orderItems = await dbUtility.scan({\n  TableName: process.env.ORDER_ITEM_TABLE_NAME,\n});'],
+    ['sync/src/sync/sync-orders.ts:41', 'for (const orderItemsChunk of chunk(orderItems, 800)) {'],
+    ['sync/src/sync/sync-orders.ts:43', 'await sapRepository.getSaleOrder(\n  orderItemsChunk.map(({ orderId, gmcSku }) =>\n    ({ orderId, gmcSku })));'],
+    ['sync/src/clients/SapClient.ts', 'unmadeQuantity: item.unmade_quantity,\nstockQuantity: item.stock_quantity,\nshippingQuantity: item.shipping_quantity,'],
+    ['sync/src/sync/sync-orders.ts:122', 'await dbUtility.transactWrite(orderItemsTransactions);'],
+  ],
+  'web-ship.svg': [
+    ['check-update-shipping-date-by-xlsx/app.ts:43', '// POST /admin/orders/xlsx/shipping-date/check\nexport async function handler(event) {'],
+    ['check-update-shipping-date-by-xlsx/app.ts:73', "if (!validator.validHeaders()) {\n  return response.error('Header format does not match.', 400);\n}"],
+    ['check-update-shipping-date-by-xlsx/app.ts:108', "await dbUtility.flatQueries(orderItems.map(…\n  IndexName: 'query-by-orderId-and-gmcSku'"],
+    ['check-update-shipping-date-by-xlsx/app.ts:134', 'return response.json({ orders: orderItems });'],
+    ['update-shipping-date-by-xlsx/app.ts:22', '// PUT /admin/orders/xlsx/shipping-date\nexport async function handler(event) {'],
+    ['update-shipping-date-by-xlsx/app.ts:108', 'await dbUtility.transactWrite(transactWriteOrderItem);\n// SET #shippingDate = :shippingDate'],
+  ],
 };
 
 // sequence diagrams: point at (or tap) a participant to light up the messages it takes part in

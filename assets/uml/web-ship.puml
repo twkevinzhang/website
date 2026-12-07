@@ -1,0 +1,16 @@
+@startuml
+!include theme.iuml
+participant "管理員" as admin
+participant "檢查 Lambda" as check #5fd0c0
+participant "匯入 Lambda" as imp #5fd0c0
+database "DynamoDB" as db
+admin -> check : 檢查 xlsx
+alt 表頭錯或有空白
+  check --> admin : 400 與列號
+else 格式正確
+  check -> db : 逐列查訂單明細
+  check --> admin : 每列 successed
+  admin -> imp : 確認匯入
+  imp -> db : 寫入預計交期
+end
+@enduml
