@@ -268,14 +268,13 @@ a.flip { display: inline-flex; align-items: center; text-decoration: none; }
 .dots button::before { content: ""; width: 8px; height: 8px; border-radius: 99px; background: #80908c88; transition: width .2s, background-color .2s; }
 .dots button[aria-current="true"]::before { width: 18px; background: var(--accent); }
 
-.wall { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); gap: .8cqw; }
-.wall img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: .8cqw; transition: transform .2s; }
-.wall img:first-child { grid-area: span 2 / span 2; }
-.wall img:nth-child(2) { grid-column: span 2; }
-.gallery { flex: 1; min-height: 0; display: grid; grid-template-rows: 1fr 1fr; gap: 1cqw; }
-.gallery div { min-height: 0; display: flex; justify-content: center; gap: 1cqw; }
-.gallery img { height: 100%; width: auto; min-width: 0; object-fit: contain; border-radius: .8cqw; transition: transform .2s; }
-.wall img:hover, .gallery img:hover { transform: scale(1.04); }
+.wall { width: 84cqw; margin-inline: auto; display: flex; flex-direction: column; gap: .8cqw; }
+.wall div { display: flex; gap: .8cqw; }
+.wall figure { flex: var(--r) 1 0; min-width: 0; margin: 0; position: relative; overflow: hidden; border-radius: .8cqw; cursor: pointer; }
+.wall img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); transition: transform .2s; }
+.wall figcaption { position: absolute; inset: auto 0 0; padding: .5em .6em; background: #000c; color: #fff; font-size: 1.5cqw; line-height: 1.35; text-align: center; opacity: 0; transition: opacity .2s; }
+.wall figure:hover img, .wall figure:focus img { transform: scale(1.04); }
+.wall figure:hover figcaption, .wall figure:focus figcaption { opacity: 1; }
 
 /* full screen: also the fallback where the Fullscreen API is missing (iPhone) */
 .deck.is-full { position: fixed; inset: 0; z-index: 10; width: 100%; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #000; color: #fff; }
@@ -294,13 +293,10 @@ html:has(.deck.is-full) { overflow: hidden; }
   .slide--cover { flex-direction: column; justify-content: center; gap: 14px; }
   .slide--cover img { width: 34cqw; }
   .slide--cover h3 { font-size: 34px; }
-  .wall { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: minmax(0, 1fr); gap: 6px; }
-  .wall img:first-child { grid-area: span 1 / span 2; }
-  .wall img:nth-child(2) { grid-column: span 1; }
-  .wall img:last-child { grid-column: span 2; }
-  .gallery { grid-template-rows: none; grid-template-columns: 1fr 1fr; gap: 6px; align-content: start; align-items: center; flex: none; }
-  .gallery div { display: contents; }
-  .gallery img { width: 100%; height: auto; }
+  .wall { width: 100%; flex-flow: row wrap; gap: 6px; }
+  .wall div { display: contents; }
+  .wall figure { flex-basis: calc(var(--r) * 80px); border-radius: 6px; }
+  .wall figcaption { font-size: 11px; padding: 4px; }
   .dots { order: -1; width: 100%; justify-content: center; }
   .deck.is-full .deck__view { width: 100vw; }
   .is-full .slide { height: calc(100dvh - 130px); }
@@ -332,7 +328,3 @@ html:has(.deck.is-full) { overflow: hidden; }
   details::details-content { content-visibility: visible; display: block; }
   .block ul.products { grid-template-columns: repeat(3, 1fr); }
 }
-
-/* keep faces in frame when the wall crops */
-.wall img:nth-child(2) { object-position: 50% 28%; }
-.wall img:last-child { object-position: 0 40%; }
