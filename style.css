@@ -17,19 +17,21 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .bc__inner { position: relative; height: 100%; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) + var(--flip, 0deg))); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
 .bc.is-flipped { --flip: 180deg; }
 .bc__face { position: absolute; inset: 0; border-radius: 2cqw; overflow: hidden; backface-visibility: hidden; box-shadow: 0 2px 4px #14201f1f, 0 30px 60px -20px #14201f66; }
-.bc__front { background: var(--paper); display: grid; grid-template: "who photo" 1fr "contact photo" auto / 1fr 36%; }
-.bc__who { grid-area: who; padding: 6cqw 0 0 6cqw; }
-.bc h1 { font-size: 9.5cqw; line-height: 1.15; letter-spacing: .12em; }
-.bc__role { font-size: 2.7cqw; display: flex; flex-wrap: wrap; gap: 0 1.6cqw; margin-top: 1.4cqw; font-weight: 600; }
-.bc__role a { font-weight: 400; }
-.bc__contact { grid-area: contact; list-style: none; padding: 0 0 5.5cqw 6cqw; font-size: 2.4cqw; line-height: 2; }
-.bc__contact a { color: var(--ink); text-decoration-color: transparent; }
-.bc__contact a:hover { color: var(--accent); text-decoration-color: currentColor; }
-.bc__photo { grid-area: photo; width: 100%; height: 100%; min-height: 0; position: absolute; object-fit: cover; object-position: 50% 12%; }
-.bc__front { position: absolute; }
-.bc__back { transform: rotateY(180deg); background: var(--ink); color: var(--paper); display: flex; justify-content: space-between; align-items: flex-end; padding: 6cqw; }
-.bc__mono { font-size: 34cqw; line-height: 1; color: var(--lit); align-self: center; }
-.bc__stack { font-size: 4cqw; line-height: 1.7; text-align: right; }
+.bc__front, .bc__back { display: flex; flex-direction: column; justify-content: flex-end; padding: 6.6cqw 7.2cqw; line-height: 1.45; }
+.bc__front { background: #f4f6f3; color: #17201b; }
+.bc__back { transform: rotateY(180deg); background: #1f7a4d; color: #fff; }
+.bc__logo { position: absolute; left: 7.2cqw; top: 9.6cqw; width: 26cqw; height: auto; }
+.bc__photo { position: absolute; right: 7.2cqw; top: 6.6cqw; width: 21cqw; height: 24cqw; object-fit: cover; border-radius: 1.2cqw; }
+.bc h1 { font-size: 6.8cqw; }
+.bc h1 span { font-size: 3.2cqw; margin-left: 1.4cqw; color: #4a544e; }
+.bc__name { position: absolute; left: 7.2cqw; top: 8.5cqw; font-size: 6.2cqw; font-weight: 700; line-height: 1.3; }
+.bc__name span { display: block; font-size: 3.2cqw; font-weight: 600; opacity: .85; }
+.bc__contact { list-style: none; font-size: 2.9cqw; font-family: ui-monospace, Menlo, monospace; border-top: .4cqw solid #1f7a4d; padding-top: 2.4cqw; margin-top: 2cqw; }
+.bc__back .bc__contact { border-color: #ffffffaa; width: 58.5cqw; }
+.bc__co { font-family: system-ui, -apple-system, "PingFang TC", sans-serif; }
+.bc__contact a { color: inherit; text-decoration-color: transparent; }
+.bc__contact a:hover { text-decoration-color: currentColor; }
+.bc__qr { position: absolute; right: 7.2cqw; bottom: 6.8cqw; width: 21cqw; height: 21cqw; padding: 1.2cqw; background: #fff; border-radius: 1.2cqw; }
 .flip { font: inherit; min-height: 44px; padding: 0 28px; border-radius: 99px; border: 1px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
 .flip:hover { background: var(--ink); color: var(--paper); }
 .flip:active { transform: scale(.96); }
@@ -212,16 +214,16 @@ summary::after { content: "+"; font-size: 22px; transition: transform .2s; }
   .live { grid-template-columns: 1fr; }
   /* upright card */
   .bc { aspect-ratio: 54 / 90; width: min(360px, 100%); }
-  .bc__front { grid-template: "photo" 1fr "who" auto "contact" auto / 100%; }
-  .bc__photo { position: static; }
-  .bc__who { padding: 5cqw 7cqw 0; }
-  .bc h1 { font-size: 13cqw; }
-  .bc__role { font-size: 4.4cqw; }
-  .bc__contact { padding: 2cqw 7cqw 4cqw; font-size: 4.2cqw; line-height: 1; }
-  .bc__contact a { display: flex; align-items: center; min-height: 44px; }
-  .bc__back { flex-direction: column; align-items: center; justify-content: center; gap: 8cqw; }
-  .bc__mono { font-size: 60cqw; align-self: auto; }
-  .bc__stack { font-size: 7cqw; text-align: center; }
+  .bc__front, .bc__back { padding: 8cqw; }
+  .bc__logo { left: 8cqw; top: 8cqw; width: 46cqw; }
+  .bc__photo { left: 8cqw; right: auto; top: 22cqw; width: 46cqw; height: 54cqw; border-radius: 2cqw; }
+  .bc h1 { font-size: 12cqw; }
+  .bc h1 span { font-size: 5cqw; }
+  .bc__name { left: 8cqw; top: 10cqw; font-size: 11cqw; }
+  .bc__name span { font-size: 5cqw; }
+  .bc__contact, .bc__back .bc__contact { width: auto; font-size: 4.3cqw; border-top-width: .8cqw; padding-top: 3cqw; }
+  .bc__contact li:has(a) { display: flex; align-items: center; min-height: 36px; }
+  .bc__qr { left: 8cqw; right: auto; bottom: auto; top: 42cqw; width: 48cqw; height: 48cqw; padding: 3cqw; border-radius: 2cqw; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .stage > * { animation: enter .7s ease-out both; }
@@ -233,7 +235,7 @@ summary::after { content: "+"; font-size: 22px; transition: transform .2s; }
 }
 
 /* slide deck: native scroll-snap gives swipe; buttons and dots drive the same scroll */
-.actions { display: flex; gap: 12px; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 a.flip { display: inline-flex; align-items: center; text-decoration: none; }
 .deck { margin-top: 48px; }
 .deck__view { container-type: inline-size; }
@@ -307,10 +309,11 @@ html:has(.deck.is-full) { overflow: hidden; }
   * { animation: none !important; transition: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { background: #fff; font-size: 11pt; line-height: 1.6; }
   .wrap { width: 100%; }
-  .skip, .actions, .deck, .foot, .bc__back, .live, .uml, summary { display: none !important; }
+  .skip, .actions > button, .actions > [download], .deck, .foot, .bc__back, .live, .uml, summary { display: none !important; }
   .stage { min-height: 0; padding: 0 0 12px; animation: none; }
   .bc { width: 150mm; aspect-ratio: 90 / 54; perspective: none; }
   .bc__inner { transform: none !important; }
+  .actions a.flip { min-height: 0; padding: 4px 14px; font-size: 10pt; }
   .bc__face { box-shadow: none; border: 1px solid var(--line); }
   .js .reveal { opacity: 1; transform: none; }
   .block { padding: 12px 0; margin: 0; border-radius: 0; }
