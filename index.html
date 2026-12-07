@@ -33,7 +33,10 @@
       </div>
     </div>
   </div>
-  <button class="flip" id="flip" type="button" aria-pressed="false">翻面</button>
+  <div class="actions">
+    <button class="flip" id="flip" type="button" aria-pressed="false">翻面</button>
+    <a class="flip" href="resume.pdf" download="張震龍履歷.pdf">下載履歷</a>
+  </div>
 </header>
 
 <main id="resume">
@@ -172,6 +175,74 @@
           <dt>Firebase</dt><dd><span>Security Rules</span></dd>
         </dl>
       </div>
+    </div>
+  </section>
+
+  <section class="wrap deck" aria-roledescription="簡報" aria-label="履歷簡報">
+    <div class="deck__view"><ul class="track" id="track" tabindex="0">
+      <li class="slide slide--cover" aria-label="封面">
+        <img src="assets/portrait.jpg" width="478" height="720" alt="" loading="lazy">
+        <div><h3>張震龍</h3><p>經理 · 透明資訊 openinfo.tw</p>
+        <ol class="agenda"><li>簡介與技能</li><li>透明資訊</li><li>Fortune AI 與兩個系統</li><li>SoftChef 與訂單物料系統</li><li>學生時期：作品、得獎</li></ol></div>
+      </li>
+      <li class="slide" aria-label="簡介">
+        <header><p class="slide__when">自我介紹</p><h3>後端工程師</h3><p class="slide__lead">專注後端，也做過許多全端與跨領域的挑戰</p></header>
+        <div class="cols cols--2"><div class="box"><h4>經歷</h4><ul><li>2024 至今：透明資訊 經理</li><li>2022.10–2023：Fortune AI 資深全端</li><li>2022.02–10：SoftChef 後端</li><li>國立臺北商業大學 五專資管科</li></ul></div><div class="box"><h4>專長</h4><ul><li>全端開發 3 年以上、Android 1 年以上</li><li>AI 影像辨識與串流：OpenCV、YOLOv4、darknet</li><li>SRE／DevOps：GitLab、Cloud Native</li></ul></div></div>
+      </li>
+      <li class="slide" aria-label="技能">
+        <header><p class="slide__when">工具箱</p><h3>技能</h3><p class="slide__lead">主力 Golang 與 GCP</p></header>
+        <div class="cols cols--3"><div class="box"><h4>Golang</h4><ul><li>gin、gin-swagger</li><li>GraphQL（gqlgen）</li><li>casbin RBAC</li><li>MongoDB、MySQL（gorm、ent）</li><li>gomonkey、wire、logrus</li></ul></div><div class="box"><h4>Node.js</h4><ul><li>Vue 3</li><li>Express</li><li>TypeScript、ESLint</li><li>Jest</li></ul></div><div class="box"><h4>雲端</h4><ul><li>GCP：Cloud Run、Functions、Build</li><li>Pub/Sub、Storage、Firestore</li><li>Firebase Security Rules</li><li>AWS：CDK、Lambda、Fargate</li></ul></div></div>
+      </li>
+      <li class="slide" aria-label="透明資訊">
+        <header><p class="slide__when">2024 – 現在 · 經理</p><h3>透明資訊</h3><p class="slide__lead">資料蒐集、清理、分析與視覺化</p></header>
+        <div class="cols cols--2"><div class="box"><h4>公司在做什麼</h4><ul><li>多接系統整合商的資料層</li><li>爬取、去重、合併、圖表</li><li>台北，openinfo.tw</li></ul></div><div class="box"><h4>自營產品</h4><ul><li><a href="https://pcc.openinfo.tw">標案礦工</a>：搜尋政府決標公告，分析決標價與預算</li><li><a href="https://houseminer.openinfo.tw">租屋礦工</a>：合併跨站重複物件，追蹤價格變動</li><li><a href="https://rent.openinfo.tw">透明租屋</a>：包租代管的收租記帳系統</li></ul></div></div>
+      </li>
+      <li class="slide" aria-label="Fortune AI">
+        <header><p class="slide__when">2022.10 – 2023 · Senior Full-Stack Developer</p><h3>Fortune AI</h3><p class="slide__lead">Golang 為主，與 PM、FAE、行銷跨部門協作</p></header>
+        <div class="cols cols--3"><div class="box"><h4>雲端與成本</h4><ul><li>維運 GitLab 與 GCP</li><li>檢視各帳單帳戶，降低每月成本</li><li>推動 Serverless，資料庫遷到 Firestore</li></ul></div><div class="box"><h4>工程流程</h4><ul><li>所有專案建立 CI/CD（地端與雲端）</li><li>建立 Code Review 與 MR 流程</li><li>覆蓋率：全公司 70%，2023 新案 99%</li></ul></div><div class="box"><h4>團隊協作</h4><ul><li>工作日誌與週會制度</li><li>對齊 CEO 與各部門目標</li><li>OEM 聯絡窗口，寫文件與 PlantUML、Mermaid</li></ul></div></div>
+      </li>
+      <li class="slide" aria-label="溺水警報系統">
+        <header><p class="slide__when">Fortune AI · Golang</p><h3>室內泳池溺水警報系統</h3><p class="slide__lead">偵測系統送事件，後端運算、儲存、通知</p></header>
+        <div class="cols cols--2"><div class="box"><h4>架構</h4><ul><li>API server＋MongoDB</li><li>50 TPS／100 QPS</li><li>與 AI 工程師串接警示燈、LINE Bot</li></ul></div><div class="box"><h4>我做的事</h4><ul><li>圖表 API：每小時、每 2 小時、每週</li><li>導入 GraphQL，減少前端加班</li><li>Docker＋GitLab CI/CD 部署到地端</li><li>Vue 3 前端頁面</li></ul></div></div>
+      </li>
+      <li class="slide" aria-label="影音標註系統">
+        <header><p class="slide__when">Fortune AI · Golang</p><h3>影音編輯與標註系統</h3><p class="slide__lead">從設計、開發到部署</p></header>
+        <div class="cols cols--2"><div class="box"><h4>規模與整合</h4><ul><li>MySQL 存超過 10 萬筆時間軸與中繼資料</li><li>100 QPS</li><li>串接多個資料供應商</li><li>OAuth 2.0 再授權給第三方開發者</li></ul></div><div class="box"><h4>我做的事</h4><ul><li>提供前端 API、設計高效率搜尋</li><li>Cloud Build＋Cloud Run Serverless</li><li>docker-compose＋gomonkey 功能測試</li><li>Vue 3 前端頁面</li></ul></div></div>
+      </li>
+      <li class="slide" aria-label="SoftChef">
+        <header><p class="slide__when">2022.02 – 2022.10 · Backend Developer</p><h3>SoftChef</h3><p class="slide__lead">Node.js＋AWS，與 PM、前端、Mobile 合作接手專案</p></header>
+        <div class="cols cols--2"><div class="box"><h4>成果</h4><ul><li>導入 openapi-backend：文件、格式驗證、model 程式碼連動</li><li>Mobile 團隊空窗期接手 Android 3 個月</li></ul></div><div class="box"><h4>工作方式</h4><ul><li>接手既有專案</li><li>跨團隊合作</li><li>直接面對客戶現場</li></ul></div></div>
+      </li>
+      <li class="slide" aria-label="訂單物料系統">
+        <header><p class="slide__when">SoftChef · Node.js</p><h3>全球庫存與訂單物料系統</h3><p class="slide__lead">員工與夥伴接單、管理訂單、追蹤物料</p></header>
+        <div class="cols cols--2"><div class="box"><h4>範圍</h4><ul><li>接手開發並部署</li><li>串接第三方 SCM 系統</li><li>依客戶現場提方案、協助 PM 溝通</li><li>必要時調整客戶 VPC／Subnet</li></ul></div><div class="box"><h4>技術成果</h4><ul><li>AWS CDK＋CloudFormation</li><li>改寫 65 個以上 Lambda 與 Fargate，升級 CDK v2</li><li>單元測試 83%</li><li>整理所有 Lambda 程式碼</li></ul></div></div>
+      </li>
+      <li class="slide" aria-label="校務系統改版">
+        <header><p class="slide__when">學生時期 · Node.js</p><h3>校務系統改版</h3><p class="slide__lead">學校網站太難用，自己寫一個，輸入 Cookies 就能用</p></header>
+        <div class="cols cols--2"><div class="box"><h4>原網站的問題</h4><ul><li>成績分成數頁，要拉捲軸，難查難印</li><li>請假要先到 A 頁記缺曠，再到 B 頁填單</li><li>住院或出國要逐日逐課送假單</li></ul></div><div class="box"><h4>我的解法</h4><ul><li>快取，不必每次重新連線</li><li>一次看完所有學期成績</li><li>依缺曠紀錄一鍵請假</li><li>支援手機瀏覽</li></ul></div></div>
+      </li>
+      <li class="slide" aria-label="早期作品">
+        <header><p class="slide__when">學生時期 · Android、Python、C++</p><h3>早期作品</h3><p class="slide__lead">寫給自己用的工具與挑戰</p></header>
+        <div class="cols cols--3"><div class="box"><h4><a href="https://github.com/komicaviewer/KomicaViewer">論壇瀏覽器</a></h4><ul><li>Android</li><li>遵守 SOLID 與 MVVM</li><li>整合 PTT、巴哈、Komica 等站</li></ul></div><div class="box"><h4><a href="https://github.com/twkevinzhang/opus-ed">片頭曲下載器</a></h4><ul><li>Python</li><li>批次搜尋動畫片頭、片尾曲</li><li>從 YouTube 下載 MP3</li></ul></div><div class="box"><h4>北科 SDTLab 面試題</h4><ul><li>心智圖程式（POSD 作業）</li><li>C++、Qt、Visual Studio</li><li>原本不熟的技術，當挑戰完成</li></ul></div></div>
+      </li>
+      <li class="slide" aria-label="CoTeach">
+        <header><p class="slide__when">2020 · 零時政府 Sch001</p><h3>CoTeach 教案共備平台</h3><p class="slide__lead">Demo Day 獲選 · 獎金 3 萬 · 讓跨校老師找到共備夥伴</p></header>
+        <div class="wall"><img src="assets/coteach-1.jpg" width="1400" height="1050" alt="零時小學校 Demo Day" loading="lazy"><img src="assets/coteach-2.jpg" width="700" height="467" alt="零時小學校 Demo Day" loading="lazy"><img src="assets/coteach-3.jpg" width="700" height="467" alt="零時小學校 Demo Day" loading="lazy"><img src="assets/coteach-4.jpg" width="700" height="467" alt="零時小學校 Demo Day" loading="lazy"><img src="assets/coteach-5.jpg" width="700" height="467" alt="零時小學校 Demo Day" loading="lazy"><img src="assets/coteach-6.jpg" width="700" height="467" alt="零時小學校 Demo Day" loading="lazy"><img src="assets/coteach-7.jpg" width="700" height="467" alt="零時小學校 Demo Day" loading="lazy"><img src="assets/coteach-8.jpg" width="700" height="467" alt="零時小學校 Demo Day" loading="lazy"></div>
+      </li>
+      <li class="slide" aria-label="得獎">
+        <header><p class="slide__when">2019 – 2021</p><h3>得獎</h3><p class="slide__lead">青年黑客松優勝、佳作 · Zero Hunger 佳作 · ITSA 晉級決賽 · 系上競賽優選</p></header>
+        <div class="gallery"><div><img src="assets/award-1.jpg" width="1000" height="667" alt="青年黑客松頒獎" loading="lazy"><img src="assets/award-2.jpg" width="750" height="1000" alt="Zero Hunger 黑客松獎狀" loading="lazy"><img src="assets/award-3.jpg" width="1000" height="696" alt="ITSA 晉級決賽證明" loading="lazy"></div><div><img src="assets/award-4.jpg" width="1000" height="708" alt="第七屆青年黑客松獎狀" loading="lazy"><img src="assets/award-ntub.jpg" width="711" height="1025" alt="資訊技能競賽獎狀" loading="lazy"><img src="assets/award-6.jpg" width="1000" height="750" alt="資訊技能競賽頒獎合照" loading="lazy"></div></div>
+      </li>
+      <li class="slide" aria-label="聯絡">
+        <header><p class="slide__when">謝謝</p><h3>聯絡</h3><p class="slide__lead">Backend · Golang · GCP</p></header>
+        <div class="cols cols--2"><div class="box"><h4>找我</h4><ul><li><a href="mailto:twkevinzhang@gmail.com">twkevinzhang@gmail.com</a></li><li><a href="https://github.com/twkevinzhang">github.com/twkevinzhang</a></li><li><a href="https://www.linkedin.com/in/%E9%9C%87%E9%BE%8D-%E5%BC%B5-556523195/">LinkedIn</a></li><li><a href="https://openinfo.tw">openinfo.tw</a></li></ul></div></div>
+      </li>
+    </ul></div>
+    <div class="pager">
+      <button type="button" id="prev" aria-label="上一張">‹</button>
+      <div class="dots" id="dots"></div>
+      <button type="button" id="next" aria-label="下一張">›</button>
+      <button type="button" id="full" aria-pressed="false">全螢幕</button>
     </div>
   </section>
 </main>

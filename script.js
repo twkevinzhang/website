@@ -58,3 +58,64 @@ if (!calm && 'IntersectionObserver' in window) {
   addEventListener('scroll', grow, { passive: true });
   grow();
 }
+
+const track = document.getElementById('track');
+const slides = [...track.children];
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+const current = () => Math.round(track.scrollLeft / track.clientWidth);
+const go = (i) => track.scrollTo({ left: i * track.clientWidth, behavior: calm ? 'auto' : 'smooth' });
+const dots = slides.map((slide, i) => {
+  const dot = document.createElement('button');
+  dot.type = 'button';
+  dot.setAttribute('aria-label', slide.getAttribute('aria-label'));
+  dot.addEventListener('click', () => go(i));
+  document.getElementById('dots').append(dot);
+  return dot;
+});
+const sync = () => {
+  const now = current();
+  dots.forEach((d, i) => d.setAttribute('aria-current', i === now));
+  slides.forEach((s, i) => { s.inert = i !== now; });
+  prev.disabled = now === 0;
+  next.disabled = now === slides.length - 1;
+};
+prev.addEventListener('click', () => go(current() - 1));
+next.addEventListener('click', () => go(current() + 1));
+track.addEventListener('keydown', (e) => {
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (!step) return;
+  e.preventDefault();
+  go(current() + step);
+});
+track.addEventListener('scroll', sync, { passive: true });
+sync();
+
+const deck = track.closest('.deck');
+const full = document.getElementById('full');
+const setFull = (on) => {
+  const now = current();
+  deck.classList.toggle('is-full', on);
+  full.setAttribute('aria-pressed', on);
+  full.textContent = on ? '離開全螢幕' : '全螢幕';
+  requestAnimationFrame(() => track.scrollTo({ left: now * track.clientWidth, behavior: 'auto' }));
+  if (on) track.focus({ preventScroll: true });
+};
+full.addEventListener('click', () => {
+  const on = !deck.classList.contains('is-full');
+  setFull(on);
+  if (on) deck.requestFullscreen?.().catch(() => {});
+  else if (document.fullscreenElement) document.exitFullscreen();
+});
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement && deck.classList.contains('is-full')) setFull(false);
+});
+// arrows and presenter remotes work anywhere while presenting
+addEventListener('keydown', (e) => {
+  if (!deck.classList.contains('is-full')) return;
+  if (e.key === 'Escape') return full.click();
+  const step = { ArrowLeft: -1, PageUp: -1, ArrowRight: 1, PageDown: 1 }[e.key];
+  if (!step || e.defaultPrevented) return;
+  e.preventDefault();
+  go(current() + step);
+});
